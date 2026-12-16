@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Hebrew Detective · AlefQuest</title><link rel=stylesheet href="../../shared/style.css">
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><script src="../../shared/progress.js"></script><title>Hebrew Detective · AlefQuest</title><link rel=stylesheet href="../../shared/style.css">
 <header><a class=brand href="../../"><strong>א</strong>Alef<span>Quest</span></a><a href="../../learn/#alphabet">Letter guide</a></header>
 <main><h1>Hebrew Detective</h1><section class=card><div class=bar><select id=pack aria-label="Letter group"></select><button id=reset>New case</button></div><h2 id=task></h2><div id=clue></div><div id=board class="board grid" dir=rtl lang=he></div><div id=result aria-live=polite></div><button id=next class=primary hidden>Next case →</button></section></main>
 <script>
@@ -10,7 +10,7 @@ const $=id=>document.getElementById(id),sets=[
 ['נ ן ו','Nun|Final Nun|Vav','Nun has a base. Final Nun extends lower than Vav.'],
 ['שׁ שׂ','Shin|Sin','Shin has its dot on the right. Sin has it on the left.']]
 sets.forEach(([letters,names])=>$('pack').add(new Option(names.replaceAll('|',' / ')+'   '+letters)))
-let round
+$('task').parentElement.insertAdjacentHTML('afterbegin','<p>'+quest.id+' · Detective</p>');let round
 function start(){
  const [letters,names,tip]=sets[$('pack').selectedIndex],a=letters.split(' '),j=round%a.length,target=a[j],others=a.filter(x=>x!==target)
  let left=4,miss=0
@@ -21,7 +21,7 @@ function start(){
  b.onclick=()=>{if(!left)return;b.disabled=true
  if(letter===target){left--;b.className='good'}else{miss++;b.className='bad'}
  $('result').textContent=left?(letter===target?'Nice find! ':'That’s '+names.split('|')[a.indexOf(letter)]+'. ')+left+' left.':'Case solved! 4 found · '+miss+' missed guesses'
- if(!left){$('next').hidden=false;for(let cell of $('board').children)cell.disabled=true}
+ if(!left){quest.add("cases");$('next').hidden=false;for(let cell of $('board').children)cell.disabled=true}
  }}
 }
 $('pack').onchange=()=>{round=0;start()};$('reset').onclick=$('next').onclick=()=>{round++;start()};$('pack').onchange()

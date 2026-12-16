@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Hebglish • Crack the Code</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><script src="../../shared/progress.js"></script><title>Hebglish • Crack the Code</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 65%,#5942ab,#252366 53%,#101137 90%);color:white;font:bold 17px system-ui;text-align:center;min-height:100svh}header,main{position:relative}header{display:flex;align-items:center;gap:12px;padding:20px 5%;font-size:26px;letter-spacing:-1px}header span{margin-right:auto}b{color:#a5ffda}button,select{cursor:pointer;font:inherit;color:inherit;border:1px solid #ffffff40;background:#292859;border-radius:16px;padding:11px 17px;font-size:15px}option{background:#292859}button:hover{transform:translateY(-3px);filter:brightness(1.1)}button:focus-visible{outline:4px solid gold}#sky,svg,canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}main{max-width:740px;margin:auto;padding:0 14px 30px}#space{height:clamp(155px,28svh,310px);position:relative;display:grid;place-items:center;font-size:100px}canvas{position:absolute}#steps{display:flex;justify-content:center;gap:7px;margin:10px}i{width:42px;height:7px;background:#ffffff36;border-radius:8px}#label{font-size:13px;letter-spacing:2px;color:#cfc9ff}h1{font:bold clamp(78px,13svh,132px)/1.24 Arial;margin:0;text-shadow:0 5px #181448}#msg{margin:8px 0 22px;font-weight:600}#answers{display:flex;justify-content:center;gap:16px;margin-bottom:22px}#answers button{width:31%;background:#fffaf2;color:#27204e;box-shadow:0 7px #b8aff0;font-size:21px;padding:13px 0;border-radius:24px}em{display:block;font:normal clamp(46px,8svh,84px)/1.25 "Noto Color Emoji",sans-serif;margin-bottom:5px}#answers button:disabled{opacity:.45}#answers button.win,#go{background:#99ffd4;opacity:1;color:#142949}#go{padding:15px 32px;font-size:18px}footer button{background:#1b1949aa;margin:4px}#score{color:#ffdd68;font-size:19px;letter-spacing:0} @media(max-width:560px){header{font-size:19px;padding:14px 10px;gap:6px}button,select{padding:9px;font-size:13px}#answers{gap:9px}#answers button{font-size:16px}#space{height:23svh}#score{font-size:16px}}
 
@@ -110,7 +110,7 @@ function filter(){
 }
 $('intro').onchange=filter
 $('clear').onclick=()=>{document.querySelectorAll('[aria-pressed]').forEach(b=>b.setAttribute('aria-pressed','false'));$('covered').checked=false;$('topic').selectedIndex=$('mode').selectedIndex=0;filter()}
-$('intro').onsubmit=e=>{e.preventDefault();filter();if(!pool.length)return;names=[$('nameBox').value.trim()||'Explorer 1'];if(!$('second').hidden)names.push($('second').value.trim()||'Explorer 2');document.body.classList.remove('welcome');start()}
+$('intro').onsubmit=e=>{e.preventDefault();filter();if(!pool.length)return;names=[$('nameBox').value.trim()||quest.id];if(!$('second').hidden)names.push($('second').value.trim()||'Explorer 2');document.body.classList.remove('welcome');start()}
 $('pilot').onclick=()=>{stopVoice();$('report').hidden=true;$('game').hidden=false;$('label').textContent=$('steps').textContent='';document.body.classList.add('welcome');filter()}
 function start(review){
  stopVoice();$('report').hidden=true;$('game').hidden=false
@@ -147,12 +147,13 @@ function finish(){
  if(review.length){el('article',review.map(w=>w[0]).join(' · '));el('button','Practice missed words',()=>start(review))}
  el('button','New mission',()=>start());el('button','Teacher setup',()=>$('pilot').click())
 }
+$('nameBox').placeholder=quest.id+" · optional nickname"
 filter()
 function draw(){stopVoice();$("listen").hidden=true;$("hint").textContent="🔊 Sound it out";won=false;progress();$('label').textContent='MISSION '+(n+1)+' / '+deck.length+' · '+player+"’s turn";$('answers').replaceChildren();$('go').hidden=true;$('hint').hidden=$('hide').hidden=false;let w=deck[n];$('word').textContent=w[0];$('msg').textContent=blind?'Read it aloud, then reveal the choices.':(w[6]?'What does this Hebrew word mean?':'Sound it out. Which English word do you hear?')
 $('hide').textContent=blind?'Show pictures':'Hide pictures'
 if(blind)return
 for(let x of choices){let b=document.createElement('button');b.innerHTML='<em>'+x[2]+'</em>'+x[1];$('answers').append(b);b.onclick=()=>{if(won)return;stopVoice();if(x!==w){wrong=true;tone(210);b.disabled=true;$('msg').textContent='Try again. Start on the right and read slowly.';return}
-if(wrong)miss.push(w);else points[n%names.length]++;if(heard)helps[n%names.length]++;won=true;$("listen").hidden=true;stars++;progress();tone(660);setTimeout(()=>tone(990),130);b.className='win';for(let a of $('answers').children)a.disabled=true;$('msg').textContent=n===deck.length-1?'Mission complete, '+player+'! All words solved.':'You got it, '+player+'! +1 star';$('hide').hidden=$('hint').hidden=true;$('go').hidden=false;$('go').textContent=n===deck.length-1?'See results →':'Next word →'}}
+if(wrong)miss.push(w);else points[n%names.length]++;if(heard)helps[n%names.length]++;if(names.length===1)quest.add("words");won=true;$("listen").hidden=true;stars++;progress();tone(660);setTimeout(()=>tone(990),130);b.className='win';for(let a of $('answers').children)a.disabled=true;$('msg').textContent=n===deck.length-1?'Mission complete, '+player+'! All words solved.':'You got it, '+player+'! +1 star';$('hide').hidden=$('hint').hidden=true;$('go').hidden=false;$('go').textContent=n===deck.length-1?'See results →':'Next word →'}}
 }
 $('go').onclick=()=>{if(++n===deck.length)finish();else turn()}
 $('hide').onclick=()=>{blind=!blind;draw()}

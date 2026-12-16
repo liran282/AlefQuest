@@ -1,0 +1,17 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Practice · AlefQuest</title><link rel=stylesheet href="../shared/style.css">
+<style>
+main{max-width:850px}#pad{position:relative;border:2px dashed #c4b9ed;background:repeating-linear-gradient(0deg,#fff,#fff calc(25% - 1px),#efedff calc(25% - 1px),#efedff 25%);border-radius:22px;margin:16px auto;aspect-ratio:1.65;max-width:680px}canvas{position:absolute;inset:0;touch-action:none;cursor:crosshair}#trace select{font:24px Arial;padding:8px}button:disabled{opacity:.5;cursor:default}#flip{display:flex;flex-direction:column;align-items:center;justify-content:center;margin:16px auto;width:min(100%,490px);height:290px;background:linear-gradient(150deg,#20194e,#4c399a);color:white;border-radius:26px;box-shadow:0 6px #b0a3ef}#face{font:bold clamp(46px,11vw,82px)/1.6 Arial}#flip small{color:#b4f8e4}#answer{font-size:24px}#status{color:#5639bc;min-height:24px}#ink{width:40px;height:40px;border:none}h1{font-size:36px}.bar label{display:flex;align-items:center;gap:6px}.bar button{font-size:15px;padding:10px}#owner{color:#6145ba}
+</style>
+<header><a class=brand href="../"><strong>א</strong>Alef<span>Quest</span></a><nav><a href="#trace">Trace</a><a href="#cards">Cards</a></nav></header>
+<main><p id=owner></p>
+<section id=trace><h1>Drawing board</h1><p>Trace the pale letter with your finger or mouse. Hide the guide to try it from memory.</p>
+<div class=card><div class=bar><label>Letter <select id=letter dir=rtl></select></label><label><input id=guide type=checkbox checked> Show guide</label><label>Ink <input type=color id=ink value="#6039d8"></label></div>
+<div id=pad><canvas width=1320 height=800 aria-label="Letter drawing area"></canvas></div>
+<div class=bar><button id=undo>Undo</button><button id=clear>Clear</button><button id=save class=primary>Mark practiced ✓</button><button id=next>Next letter →</button></div>
+<p id=status aria-live=polite></p></div></section>
+<section id=cards hidden><h1>Vocabulary flashcards</h1><p>Read right to left. Say the word and guess what it means before you flip.</p>
+<div class=card><div class=bar><select aria-label="Card deck" id=deck><option>All words</option><option>Still learning</option><option>Animals</option><option>Food</option><option>Home</option><option>Body</option></select><button id=shuffle>Shuffle</button></div>
+<p id=count></p><button id=flip><small id=prompt></small><span id=face lang=he dir=rtl></span><span id=answer></span></button>
+<div class=bar><button id=hear>▶ Listen</button><button id=again>Practice again</button><button id=know class=primary>I know it ✓</button></div>
+<p id=score aria-live=polite></p></div></section></main>
+<script src="../shared/progress.js"></script><script src="../data/cards.js"></script><script src="practice.js"></script></html>
