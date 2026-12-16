@@ -43,7 +43,7 @@ body:not(.welcome) #space{height:21svh}
 <button id=launch>Start mission →</button>
 <small>Nicknames are optional and stay on this device until you refresh.</small></div></form>
 <section id=report hidden></section><section id=game><h1 dir=rtl lang=he id=word></h1><div id=msg aria-live=polite></div><div id=answers></div><footer><button id=hint>💡 Sound it out</button><button id=hide>Hide pictures</button><button id=go hidden></button><div id=listen hidden><button id=sounds>Letter by letter</button> <button id=slow>Slow reading</button> <button id=whole>Full word</button></div></footer></section></main>
-<script src="../../data/words.js"></script>
+<script src="../../data/lesson-words.js"></script><script src="../../data/words.js"></script>
 <script>
 const $=id=>document.getElementById(id)
 </script><script>let player='',active=0,voice=new Audio()
@@ -79,11 +79,6 @@ $('slow').onclick=()=>listen('s',$('slow'))
 $('whole').onclick=()=>listen('w',$('whole'))
 </script><script>
 for(let j=0;j<145;j++)$('sky').insertAdjacentHTML('beforeend','<div style="position:absolute;left:'+Math.random()*98+'%;top:'+Math.random()*98+'%;opacity:'+(.25+Math.random()*.65)+';font-size:'+(j%9?10:20)+'px">'+(j%9?'•':'✦')+'</div>')
-const sets=[
-'דּוֹג Dog 🐶 doh-g|בּוּט Boot 🥾 boo-t|קַאט Cat 🐱 ka-t|בִּי Bee 🐝 b-ee|רֶד Red 🔴 reh-d|קִי Key 🔑 k-ee|בֶּד Bed 🛏️ beh-d|רוּט Root 🫚 roo-t|בּוֹט Boat ⛵ boh-t|נֶט Net 🥅 neh-t',
-'רוֹבּוֹט Robot 🤖 roh-boh-t|פִּיצָה Pizza 🍕 pee-tsah|בַּנָנָה Banana 🍌 ba-na-na|זִיבְּרָה Zebra 🦓 zee-bra|טַקְסִי Taxi 🚕 ta-k-see|בֵּייבִּי Baby 👶 bay-bee|קוּקִי Cookie 🍪 koo-kee|פַּנְדָּה Panda 🐼 pan-da|קִיטִי Kitty 🐱 ki-tee|קִיוִי Kiwi 🥝 kee-wee',
-'כֶּלֶב Dog 🐶 keh-lev|חָתוּל Cat 🐱 kha-tool|נֵר Candle 🕯️ nehr|גְּבִינָה Cheese 🧀 gvee-nah|בָּנָנָה Banana 🍌 ba-na-na|דָּג Fish 🐟 dah-g|יָד Hand ✋ yah-d|בַּיִת House 🏠 ba-yit|חָלָב Milk 🥛 kha-lav|דֶּלֶת Door 🚪 deh-let'
-].map(s=>s.split('|').map(w=>w.split(' ')))
 let pool,deck,n,stars,blind=false,won=false,muted=false,ctx
 function mix(a){return a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
 function tone(freq){if(muted||!window.AudioContext)return;ctx??=new AudioContext();let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=freq;o.connect(g).connect(ctx.destination);g.gain.value=.09;g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.35);o.start();o.stop(ctx.currentTime+.4)}

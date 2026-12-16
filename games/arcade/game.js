@@ -77,16 +77,62 @@ function build(){
  scrambled.forEach((p,i)=>{let el=button(p,add,tiles,'pick');el.draggable=true;el.ondragstart=e=>e.dataTransfer.setData('text/plain',String(i))})
  $('note').textContent='Tap tiles in order or drag them into the purple box.'
 }
-function memory(){
- begin('Match each Hebrew word to its picture.')
+let hebglish=false, englishCards, loading
+function loadHebglish(){
+ if(!loading)loading=Promise.all(['lesson-words','words'].map(name=>new Promise((resolve,reject)=>{
+  const script=document.createElement('script')
+  script.src='../../data/'+name+'.js'
+  script.onload=resolve
+  script.onerror=reject
+  document.head.append(script)
+ }))).then(()=>[...sets[0],...sets[1],...extra].map(([word,en,pic])=>
+  [word,en,pic,null,null,files[audio[clips[word][0]+'w']]]))
+ return loading
+}
+if(mode==='memory'){
+ const toggle=document.createElement('div')
+ toggle.className='bar';toggle.setAttribute('role','group');toggle.setAttribute('aria-label','Word type')
+ $('instruction').before(toggle)
+ for(const label of ['Hebrew','Hebglish']){
+  const selected=label==='Hebglish'
+  const option=button(label,()=>{
+   if(hebglish===selected)return
+   hebglish=selected
+   for(const b of toggle.children){b.classList.toggle('on',b===option);b.setAttribute('aria-pressed',b===option)}
+   start()
+  },toggle,selected?'':'on')
+  option.setAttribute('aria-pressed',!selected)
+ }
+}
+async function memory(){
+ begin(hebglish?'Sound out the English words in Hebrew letters. Match each one to its picture.':'Match each Hebrew word to its picture.')
+ $('round').textContent='MEMORY · 6 PAIRS'
+ next.onclick=start
+ const ticket=revision
+ if(hebglish){
+  if(!englishCards){
+   tell('Loading Hebglish words…')
+   try{englishCards=await loadHebglish()}catch{
+    if(ticket===revision)tell('Could not load Hebglish. Refresh to retry or switch to Hebrew.')
+    return
+   }
+   if(ticket!==revision)return
+   tell('')
+  }
+  const seen=new Set()
+  deck=journey.choose('memory',englishCards,c=>c[0]).filter(c=>{
+   if(seen.has(c[2]))return false
+   seen.add(c[2]);return true
+  })
+ }
  const line=node('div','',stage,'pairs');let first=null,locked=false,found=0,tries=0
  const count=node('p','0 of 6 pairs')
  const pool=deck.slice(0,6)
  shuffle(pool.flatMap((card,k)=>[0,2].map(side=>({card,k,side})))).forEach(({card,k,side},i)=>{
- const hide=b=>{b.className='match down';b.textContent='✦';b.setAttribute('aria-label','Card '+b.dataset.pos)}
+ const hide=b=>{b.style.fontSize='';b.className='match down';b.textContent='✦';b.setAttribute('aria-label','Card '+b.dataset.pos)}
  const el=button('',b=>{
  if(locked||b===first||done)return
- b.removeAttribute('aria-label');b.textContent=card[side];b.className='match'
+ b.removeAttribute('aria-label');b.textContent=card[side];b.className='match';if(side===0){b.style.fontSize='';while(b.scrollWidth>b.clientWidth&&parseFloat(getComputedStyle(b).fontSize)>14)b.style.fontSize=(parseFloat(getComputedStyle(b).fontSize)-1)+'px'}
  if(!first){first=b;return}
  tries++
  if(first.dataset.key===String(k)){
@@ -97,7 +143,7 @@ function memory(){
  count.textContent=found+' of 6 pairs · '+tries+' guesses'
  },line);el.dataset.key=k;el.dataset.pos=i+1;hide(el)
  })
- $('round').textContent='MEMORY · 6 PAIRS';next.onclick=start
+
 }
 function race(){
  const missed=[],score=[0,0],pilots=['Coral','Sky'];let solo=false,turn=0,lap=0
