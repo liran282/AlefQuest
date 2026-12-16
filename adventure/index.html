@@ -1,0 +1,13 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>My galaxy · AlefQuest</title><link rel=stylesheet href="../shared/style.css">
+<style>
+#map{position:relative;aspect-ratio:3/1;background:radial-gradient(white .7px,transparent 1px) 0 0/53px 73px,radial-gradient(#aba8fb .7px,transparent 1px) 17px 0/37px 43px,radial-gradient(ellipse at 80% 10%,#53419a,transparent 70%),#151435;border-radius:24px;overflow:hidden}
+#orbit,#planets{position:absolute;inset:0}#planets{display:grid;grid-template-columns:repeat(4,1fr)}#planets button{background:transparent;border:none;color:white;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:3px;padding-bottom:15%;font-size:clamp(14px,2vw,22px)}#planets button:focus-visible{outline-offset:-5px}#planets small{font-size:13px;color:#c7bbff}#planets button:hover{background:#ffffff10}#map.fallback button:before{content:'🪐';font-size:58px}#level{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:12px 0}progress{flex:1;accent-color:#7154dc}#mission{margin:15px 0}#items,#pets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}article{background:white;padding:18px;border-radius:20px;text-align:center;border:1px solid #deddf6}article span{font-size:48px}article p{margin:8px 0}#pets .locked span{filter:grayscale(1);opacity:.5}#destination{display:block;text-align:center;padding:12px;background:#e6e3ff;border-radius:15px;margin-top:8px}#toast{color:#5534bf;font-weight:bold}#return{padding:10px;display:block;text-align:center}
+@media(max-width:650px){#map{aspect-ratio:1/1.15}#planets{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}#planets button{padding-bottom:9%}#items,#pets{grid-template-columns:1fr}article{padding:12px}#level{gap:6px;font-size:14px}progress{min-width:48px;width:65px}}
+</style>
+<header><a class=brand href="../"><strong>א</strong>Alef<span>Quest</span></a><nav><a href="#shop">Shop</a><a href="#collection">Friends</a></nav></header>
+<main><h1 id=who></h1><div id=level></div><div id=map class=fallback><div id=orbit></div><div id=planets></div></div>
+<a id=destination href="../#play">Pick a planet for a challenge, or play any game →</a>
+<div id=mission class=journey></div>
+<section id=shop><h2>Star shop</h2><p>Spend stars to dress Alefi. Your level stays the same.</p><div id=items></div><div id=toast role=status></div><a id=return href="../">See Alefi on the home screen →</a></section>
+<section id=collection><h2>Galaxy friends</h2><p>Earn a badge and meet a new friend with each achievement.</p><div id=pets></div></section></main>
+<script src="../shared/progress.js"></script><script src="galaxy.js"></script><script src="../games/hebglish/scene.js"></script></html>

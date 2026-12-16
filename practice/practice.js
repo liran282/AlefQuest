@@ -32,7 +32,7 @@ pad.onlostpointercapture=pad.onpointerup=pad.onpointercancel=e=>{if(e.pointerId=
 $('guide').onchange=paint
 $('undo').onclick=()=>{active=null;strokes.pop();paint()}
 $('clear').onclick=$('letter').onchange=()=>{active=null;strokes=[];$('status').textContent='';paint()}
-$('save').onclick=()=>{quest.remember('letters',$('letter').value);$('status').textContent='Practiced ✓   '+quest.data().letters.length+' of '+letters.length+' letter forms'}
+$('save').onclick=()=>{if(!quest.data().letters.includes($('letter').value))journey.earn('trace',$('letter').value);quest.remember('letters',$('letter').value);$('status').textContent='Practiced ✓   '+quest.data().letters.length+' of '+letters.length+' letter forms'}
 $('next').onclick=()=>{$('letter').selectedIndex=($('letter').selectedIndex+1)%letters.length;$('letter').onchange()}
 paint()
 const voice=new Audio()
@@ -58,7 +58,7 @@ $('flip').onclick=()=>{
  $('prompt').textContent=back?word:'Tap to flip';$('again').disabled=$('know').disabled=false
 }
 $('hear').onclick=()=>{voice.src='data:audio/mpeg;base64,'+deck[i][5];voice.play().catch(()=>{})}
-function grade(ok){quest.remember('cards',deck[i][0],ok);i++;show()}
+function grade(ok){if(ok&&!journey.state().history['cards:'+deck[i][0]])journey.earn('cards',deck[i][0]);quest.remember('cards',deck[i][0],ok);i++;show()}
 $('again').onclick=()=>grade(false);$('know').onclick=()=>grade(true)
 $('deck').onchange=build
 $('shuffle').onclick=()=>{build();for(let j=deck.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[deck[j],deck[k]]=[deck[k],deck[j]]}show()}

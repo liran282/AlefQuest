@@ -21,7 +21,7 @@ function start(){
  b.onclick=()=>{if(!left)return;b.disabled=true
  if(letter===target){left--;b.className='good'}else{miss++;b.className='bad'}
  $('result').textContent=left?(letter===target?'Nice find! ':'That’s '+names.split('|')[a.indexOf(letter)]+'. ')+left+' left.':'Case solved! 4 found · '+miss+' missed guesses'
- if(!left){quest.add("cases");$('next').hidden=false;for(let cell of $('board').children)cell.disabled=true}
+ if(!left){quest.add("cases");$("result").textContent+=" · "+journey.earn("detective",target,!miss);$('next').hidden=false;for(let cell of $('board').children)cell.disabled=true}
  }}
 }
 $('pack').onchange=()=>{round=0;start()};$('reset').onclick=$('next').onclick=()=>{round++;start()};$('pack').onchange()

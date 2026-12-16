@@ -119,7 +119,7 @@ function start(review){
  while(deck.length<target){
  let fresh=review||pool.filter(w=>!used.includes(w))
  if(!fresh.length){used=used.filter(w=>!pool.includes(w));continue}
- let part=mix(fresh).slice(0,target-deck.length)
+ let part=(names.length===1?journey.choose('hebglish',fresh,w=>w[0]):mix(fresh)).slice(0,target-deck.length)
  deck.push(...part);if(!review)used.push(...part)
  }
  turn()
@@ -153,7 +153,7 @@ function draw(){stopVoice();$("listen").hidden=true;$("hint").textContent="🔊 
 $('hide').textContent=blind?'Show pictures':'Hide pictures'
 if(blind)return
 for(let x of choices){let b=document.createElement('button');b.innerHTML='<em>'+x[2]+'</em>'+x[1];$('answers').append(b);b.onclick=()=>{if(won)return;stopVoice();if(x!==w){wrong=true;tone(210);b.disabled=true;$('msg').textContent='Try again. Start on the right and read slowly.';return}
-if(wrong)miss.push(w);else points[n%names.length]++;if(heard)helps[n%names.length]++;if(names.length===1)quest.add("words");won=true;$("listen").hidden=true;stars++;progress();tone(660);setTimeout(()=>tone(990),130);b.className='win';for(let a of $('answers').children)a.disabled=true;$('msg').textContent=n===deck.length-1?'Mission complete, '+player+'! All words solved.':'You got it, '+player+'! +1 star';$('hide').hidden=$('hint').hidden=true;$('go').hidden=false;$('go').textContent=n===deck.length-1?'See results →':'Next word →'}}
+if(wrong)miss.push(w);else points[n%names.length]++;if(heard)helps[n%names.length]++;if(names.length===1){quest.add('words');journey.earn('hebglish',w[0],!wrong)}won=true;$("listen").hidden=true;stars++;progress();tone(660);setTimeout(()=>tone(990),130);b.className='win';for(let a of $('answers').children)a.disabled=true;$('msg').textContent=n===deck.length-1?'Mission complete, '+player+'! All words solved.':'You got it, '+player+'! +1 star';$('hide').hidden=$('hint').hidden=true;$('go').hidden=false;$('go').textContent=n===deck.length-1?'See results →':'Next word →'}}
 }
 $('go').onclick=()=>{if(++n===deck.length)finish();else turn()}
 $('hide').onclick=()=>{blind=!blind;draw()}
