@@ -1,0 +1,55 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Learn · AlefQuest</title><link rel=stylesheet href="../shared/style.css">
+<header><a class=brand href="../"><strong>א</strong>Alef<span>Quest</span></a><nav><a href="#alphabet">Alef-Bet</a><a href="#nikud">Nikud</a></nav></header>
+<main><section id=alphabet><h1>Alef-Bet</h1><p>Start on the right. Pick a letter to see how it sounds and how it can change.</p>
+<div class=card aria-live=polite><div id=forms class=big dir=rtl lang=he></div><h3 id=names></h3><div id=tip></div></div><div class=grid id=abc dir=rtl></div></section>
+<section id=nikud hidden><h1>Nikud</h1><p>Choose a letter, then tap a vowel to hear the combination.</p><div class=card><div id=demo class=big dir=rtl lang=he></div><h3 id=meaning></h3><div class=bar><select aria-label="Practice letter" id=base></select><button class=primary id=hear>▶ Listen</button></div><p id=feedback aria-live=polite></p></div><div id=vowels class=grid dir=rtl></div><p>In these examples, kamatz sounds like “ah.” In some words it sounds like “oh.” Shva (בְ) can be silent or sound like a short “eh,” depending on the word.</p></section></main>
+<script src="../data/sounds.js"></script><script>
+const $=id=>document.getElementById(id)
+const rows=`א|Alef|Often silent. Read the vowel that goes with it.
+בּ ב|Bet · Vet|With the dot, B as in ball. Without it, V as in van.
+ג|Gimel|G as in goat.
+ד|Dalet|D as in dog. Look for the corner at the top right.
+ה|He|H as in hat. Look for the gap at the top left.
+ו|Vav|V as in van. It can also carry an “oh” or “oo” sound.
+ז|Zayin|Z as in zebra.
+ח|Chet|A raspy sound from the throat, like the end of Bach.
+ט|Tet|T as in top.
+י|Yud|Y as in yes. It also helps mark vowels.
+כּ כ ך|Kaf · Khaf · Final Khaf|K with the dot. Without it, a raspy kh. The long form comes at the end.
+ל|Lamed|L as in lemon.
+מ ם|Mem · Final Mem|M as in moon. The closed square comes at the end.
+נ ן|Nun · Final Nun|N as in net. The long straight form comes at the end.
+ס|Samekh|S as in sun.
+ע|Ayin|Often silent in modern Hebrew. Read its vowel.
+פּ פ ף|Pe · Fe · Final Fe|P with the dot. F without it. The long form comes at the end.
+צ ץ|Tsadi · Final Tsadi|TS as in cats. The long form comes at the end.
+ק|Kof|K as in kite.
+ר|Resh|R, usually made farther back in the mouth than English R.
+שׁ שׂ|Shin · Sin|Right dot for SH as in ship. Left dot for S as in sun.
+ת|Tav|T as in top.`.split('\n')
+function tile(id,letter,name,action){
+ const b=document.createElement('button');b.innerHTML='<b lang=he>'+letter+'</b><span dir=ltr>'+name+'</span>'
+ b.onclick=()=>{for(const t of $(id).children)t.classList.toggle('on',t===b);action()}
+ $(id).append(b)
+}
+for(const row of rows){let [form,name,tip]=row.split('|');tile('abc',form.split(' ')[0],name.split(' · ')[0],()=>{$('forms').textContent=form;$('names').textContent=name;$('tip').textContent=tip})}
+$('abc').firstChild.click()
+const voice=new Audio(),bases='בּ ג ד ז כּ ל מ נ ס ר ת'.split(' '),codes='bgdzklmnsrt'
+bases.forEach((b,i)=>$('base').add(new Option(b+' · '+['Bet','Gimel','Dalet','Zayin','Kaf','Lamed','Mem','Nun','Samekh','Resh','Tav'][i],i)))
+let current
+function play(){
+ $('feedback').textContent=''
+ voice.src='data:audio/mpeg;base64,'+sounds[current];voice.play().catch(e=>{if(e.name!=='AbortError')$('feedback').textContent='Tap Listen to try again.'})
+}
+function refresh(speak){
+ voice.pause();$('vowels').replaceChildren()
+ let i=$('base').selectedIndex
+ for(let [mark,label,vowel,read] of [['ַ','Patach','a','ah'],['ָ','Kamatz','a','ah'],['ֶ','Segol','e','eh'],['ֵ','Tsere','e','eh'],['ִ','Hirik','i','ee'],['ִי','Hirik + Yud','i','ee'],['ֹ','Holam','o','oh'],['וֹ','Holam + Vav','o','oh'],['ֻ','Kubutz','u','oo'],['וּ','Shuruk','u','oo']]){
+ let word=bases[i]+mark
+ tile('vowels',word,label,()=>{current=codes[i]+vowel;$('demo').textContent=word;$('meaning').textContent=label+' · '+codes[i]+read;if(speak)play()})}
+ $('vowels').firstChild.click();speak=true
+}
+$('base').onchange=()=>refresh(true);$('hear').onclick=play;refresh(false)
+function route(){voice.pause();$('alphabet').hidden=location.hash==='#nikud';$('nikud').hidden=!$('alphabet').hidden;window.scrollTo(0,0)}
+onhashchange=route;route()
+</script></html>

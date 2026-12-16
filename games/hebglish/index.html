@@ -1,0 +1,182 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Hebglish • Crack the Code</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 65%,#5942ab,#252366 53%,#101137 90%);color:white;font:bold 17px system-ui;text-align:center;min-height:100svh}header,main{position:relative}header{display:flex;align-items:center;gap:12px;padding:20px 5%;font-size:26px;letter-spacing:-1px}header span{margin-right:auto}b{color:#a5ffda}button,select{cursor:pointer;font:inherit;color:inherit;border:1px solid #ffffff40;background:#292859;border-radius:16px;padding:11px 17px;font-size:15px}option{background:#292859}button:hover{transform:translateY(-3px);filter:brightness(1.1)}button:focus-visible{outline:4px solid gold}#sky,svg,canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}main{max-width:740px;margin:auto;padding:0 14px 30px}#space{height:clamp(155px,28svh,310px);position:relative;display:grid;place-items:center;font-size:100px}canvas{position:absolute}#steps{display:flex;justify-content:center;gap:7px;margin:10px}i{width:42px;height:7px;background:#ffffff36;border-radius:8px}#label{font-size:13px;letter-spacing:2px;color:#cfc9ff}h1{font:bold clamp(78px,13svh,132px)/1.24 Arial;margin:0;text-shadow:0 5px #181448}#msg{margin:8px 0 22px;font-weight:600}#answers{display:flex;justify-content:center;gap:16px;margin-bottom:22px}#answers button{width:31%;background:#fffaf2;color:#27204e;box-shadow:0 7px #b8aff0;font-size:21px;padding:13px 0;border-radius:24px}em{display:block;font:normal clamp(46px,8svh,84px)/1.25 "Noto Color Emoji",sans-serif;margin-bottom:5px}#answers button:disabled{opacity:.45}#answers button.win,#go{background:#99ffd4;opacity:1;color:#142949}#go{padding:15px 32px;font-size:18px}footer button{background:#1b1949aa;margin:4px}#score{color:#ffdd68;font-size:19px;letter-spacing:0} @media(max-width:560px){header{font-size:19px;padding:14px 10px;gap:6px}button,select{padding:9px;font-size:13px}#answers{gap:9px}#answers button{font-size:16px}#space{height:23svh}#score{font-size:16px}}
+
+[hidden],body.welcome #game,body.welcome #pilot,body.welcome #score,body:not(.welcome) #intro{display:none!important}
+#intro h2{font-size:clamp(32px,6vw,55px);letter-spacing:-2px;margin:5px auto 12px}
+#intro p{font-weight:500;color:#e0ddff;margin:10px auto 24px}
+#intro label{display:block;margin:12px}
+input,#launch{display:block;width:min(340px,92%);padding:15px;border-radius:18px;text-align:center;font:inherit;margin:12px auto;border:0}
+#launch,.playing{background:#9affda;color:#17244a;box-shadow:0 4px #4ab6ac}
+#intro small{font-size:13px;color:#dedaff}
+#pilot{overflow:hidden;text-overflow:ellipsis;max-width:23vw;white-space:nowrap}
+.lit{color:#ffdf67;text-shadow:0 0 22px #ffda6880}
+body:not(.welcome) #space{height:21svh}
+#listen{margin:8px auto}#listen button{padding:10px 12px}
+@media(max-width:620px){header{flex-wrap:wrap}#pilot{order:5;margin:auto;max-width:80vw}#listen button{font-size:12px;padding:9px 6px}body:not(.welcome) #space{height:16svh}h1{font-size:74px}}
+.welcome #space{height:15svh;min-height:95px}.welcome header{padding:12px 4%}#intro h2{font-size:clamp(26px,5vh,44px)}
+.panel{max-width:565px;margin:auto;padding:18px 24px;background:#171644ed;border:1px solid #ffffff30;border-radius:26px;box-shadow:0 18px 55px #10113777}
+.row{display:flex;gap:12px}.row>*{flex:1;min-width:0}#intro .row label{margin:0;text-align:left;font-size:13px;color:#cecbff}select,.row input{width:100%;margin:6px 0;padding:10px 12px;font-size:15px;border-radius:12px}.row input{text-align:left}details{margin:10px 0;padding:10px;background:#ffffff0c;border-radius:14px}summary{cursor:pointer;font-size:15px}#intro details label{font-size:14px}input[type=checkbox]{display:inline;width:17px;height:17px;margin:0 5px;vertical-align:middle;accent-color:#93ffe0}details button{margin:3px;padding:6px 10px;border-radius:10px}#letters button,#vowels button{font:bold 24px Arial;min-width:40px}button[aria-pressed=true]{background:#9affda;color:#192040}#letters{margin:12px auto}#vowels{border-top:1px solid #ffffff38;padding-top:8px}#available{color:#9affda;font-size:14px}#launch:disabled{opacity:.45;cursor:default}#list{max-height:160px;overflow:auto;font:24px/1.9 Arial}#pilot{max-width:43vw}#label{letter-spacing:1px}#score{font-size:15px}#report{margin:auto;max-width:540px}#report p{font-size:18px}#report button{margin:6px}#report h2{font-size:36px}#report article{font-size:29px;line-height:1.7}#report button:first-of-type{background:#9affda;color:#15244d}
+@media(max-width:580px){.panel{padding:12px}.row{gap:7px}.row select{font-size:13px;padding:10px 5px}#pilot{max-width:none}#score{font-size:13px}header{flex-wrap:wrap}}
+</style><body class="welcome">
+<div id=sky aria-hidden=true></div>
+<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id=p x2=".4" y2="1"><stop stop-color="#ffce92"/><stop offset=".5" stop-color="#f180aa"/><stop offset="1" stop-color="#843fc2"/></linearGradient></defs>
+<g transform="translate(175 270) rotate(-25)"><circle r="65" fill="url(#p)"/><path d="M-62 -16 C-220 14 220 14 62 -16 C275 32 -275 32 -62 -16" fill="#ffce9b"/></g>
+<circle cx="1010" cy="170" r="32" fill="#8584ff"/><circle cx="998" cy="162" r="9" fill="#6665dc"/><circle cx="1018" cy="184" r="6" fill="#6665dc"/>
+<path fill="#5144a3" d="M0 545Q170 624 315 800H860Q1030 605 1200 564V800H0Z"/><path fill="#312777" d="M0 645Q180 615 420 800H720Q1020 648 1200 635V800H0Z"/><path fill="#181643" d="M0 703Q200 710 337 800H864Q1010 704 1200 690V800H0Z"/></svg>
+<header><span><a style="color:white;text-decoration:none;font-size:18px" href="../../" aria-label="Home">←</a> Heb<b>glish</b></span><button id=pilot title="Teacher setup">⚙ Setup</button><div id=score></div><button id=sound aria-label="Toggle sound">🔊</button></header>
+<main><div id=label></div><div id=steps></div><div id=space>👽</div><form id=intro autocomplete=off>
+<h2>Crack the <b>code</b></h2>
+<div class=panel>
+<div class=row><label>Play style<select id=stylePlay><option>Solo</option><option>Team up</option><option>Head to head</option></select></label><label>Turns per player<select id=count><option>3</option><option selected>5</option><option>8</option><option>10</option></select></label></div>
+<div class=row><input aria-label="First nickname" id=nameBox placeholder="Explorer 1" maxlength=16><input aria-label="Second nickname" id=second placeholder="Explorer 2" maxlength=16 hidden></div>
+<div class=row><label>Practice<select id=mode><option>All Hebglish</option><option>Short words</option><option>Longer words</option><option>Hebrew meanings</option></select></label><label>Topic<select id=topic><option>All topics</option><option>Lesson favorites</option><option>Animals</option><option>Food</option><option>Things</option><option>Nature</option><option>Body</option></select></label></div>
+<details><summary>Teacher controls</summary>
+<label><input type=checkbox id=covered> Only use selected letters and vowels</label>
+<small>Unchecked, each word must include a selected letter and vowel. Leave a row empty for all.</small>
+<div id=letters dir=rtl></div><div id=vowels dir=rtl></div>
+<label><input type=checkbox id=first> Hide answers until I reveal them</label>
+<button type=button id=clear>Clear filters</button>
+<details><summary>Preview matching words</summary><div id=list dir=rtl></div></details>
+</details>
+<div id=available aria-live=polite></div>
+<button id=launch>Start mission →</button>
+<small>Nicknames are optional and stay on this device until you refresh.</small></div></form>
+<section id=report hidden></section><section id=game><h1 dir=rtl lang=he id=word></h1><div id=msg aria-live=polite></div><div id=answers></div><footer><button id=hint>💡 Sound it out</button><button id=hide>Hide pictures</button><button id=go hidden></button><div id=listen hidden><button id=sounds>Letter by letter</button> <button id=slow>Slow reading</button> <button id=whole>Full word</button></div></footer></section></main>
+<script src="../../data/words.js"></script>
+<script>
+const $=id=>document.getElementById(id)
+</script><script>let player='',active=0,voice=new Audio()
+function stopVoice(){
+ active++;voice.pause();voice.onended=voice.onerror=null
+ document.querySelectorAll('.lit,.playing').forEach(el=>el.classList.remove('lit','playing'))
+}
+function listen(type,btn){
+ const toggle=btn.classList.contains('playing')
+ stopVoice()
+ if(toggle)return
+ if(muted){muted=false;$('sound').textContent='🔊'}
+ let word=deck[n][0], [id,letters,syllables]=clips[word], parts=type==='a'?letters:type==='s'?syllables:[word]
+ heard=true;let ticket=active
+ btn.classList.add('playing')
+ $('msg').textContent=deck[n][3].replaceAll('-',' · ')
+ const spans=parts.map(part=>{let el=document.createElement('span');el.textContent=part;return el})
+ $('word').replaceChildren(...spans)
+ function fail(){if(active===ticket){stopVoice();$('msg').textContent='Audio unavailable. Try again or read '+deck[n][3]}}
+ function play(i){
+ if(ticket!==active)return
+ if(i===parts.length){stopVoice();return}
+ spans[i].classList.add('lit')
+ voice.src='data:audio/mpeg;base64,'+files[audio[id+type+(type==='w'?'':i)]]
+ voice.onerror=fail
+ voice.onended=()=>{spans[i].classList.remove('lit');setTimeout(()=>play(i+1),type==='a'?430:280)}
+ voice.play().catch(fail)
+ }
+ play(0)
+}
+$('sounds').onclick=()=>listen('a',$('sounds'))
+$('slow').onclick=()=>listen('s',$('slow'))
+$('whole').onclick=()=>listen('w',$('whole'))
+</script><script>
+for(let j=0;j<145;j++)$('sky').insertAdjacentHTML('beforeend','<div style="position:absolute;left:'+Math.random()*98+'%;top:'+Math.random()*98+'%;opacity:'+(.25+Math.random()*.65)+';font-size:'+(j%9?10:20)+'px">'+(j%9?'•':'✦')+'</div>')
+const sets=[
+'דּוֹג Dog 🐶 doh-g|בּוּט Boot 🥾 boo-t|קַאט Cat 🐱 ka-t|בִּי Bee 🐝 b-ee|רֶד Red 🔴 reh-d|קִי Key 🔑 k-ee|בֶּד Bed 🛏️ beh-d|רוּט Root 🫚 roo-t|בּוֹט Boat ⛵ boh-t|נֶט Net 🥅 neh-t',
+'רוֹבּוֹט Robot 🤖 roh-boh-t|פִּיצָה Pizza 🍕 pee-tsah|בַּנָנָה Banana 🍌 ba-na-na|זִיבְּרָה Zebra 🦓 zee-bra|טַקְסִי Taxi 🚕 ta-k-see|בֵּייבִּי Baby 👶 bay-bee|קוּקִי Cookie 🍪 koo-kee|פַּנְדָּה Panda 🐼 pan-da|קִיטִי Kitty 🐱 ki-tee|קִיוִי Kiwi 🥝 kee-wee',
+'כֶּלֶב Dog 🐶 keh-lev|חָתוּל Cat 🐱 kha-tool|נֵר Candle 🕯️ nehr|גְּבִינָה Cheese 🧀 gvee-nah|בָּנָנָה Banana 🍌 ba-na-na|דָּג Fish 🐟 dah-g|יָד Hand ✋ yah-d|בַּיִת House 🏠 ba-yit|חָלָב Milk 🥛 kha-lav|דֶּלֶת Door 🚪 deh-let'
+].map(s=>s.split('|').map(w=>w.split(' ')))
+let pool,deck,n,stars,blind=false,won=false,muted=false,ctx
+function mix(a){return a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
+function tone(freq){if(muted||!window.AudioContext)return;ctx??=new AudioContext();let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=freq;o.connect(g).connect(ctx.destination);g.gain.value=.09;g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.35);o.start();o.stop(ctx.currentTime+.4)}
+const bank=sets.flatMap((s,i)=>s.map(w=>[...w,i===1,'Lesson favorites',i===2])).concat(extra.map(([w,e,p,long,cat])=>[w,e,p,clips[w][2].join('-'),long,cat,false]))
+let names,points,miss,wrong,heard,helps,used=[],choices
+function chips(id,items){
+ for(let key of items){
+ let b=document.createElement('button');b.type='button';b.dataset.k=key;b.textContent=id==='letters'?key:'בּ'+key;b.setAttribute('aria-pressed','false');b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');filter()};$(id).append(b)
+ }}
+chips('letters',[...'אבגדהוזחטיכךלמםנןסעפףצץקרשת'])
+chips('vowels',['ַ','ָ','ֶ','ֵ','ִ','וֹ','וּ','ֻ','ְ'])
+function filter(){
+ let m=$('mode').selectedIndex,topic=$('topic'),strict=$('covered').checked
+ $('second').hidden=!$('stylePlay').selectedIndex
+ topic.disabled=m===3
+ let selected=id=>Array.from($(id).querySelectorAll('[aria-pressed=true]'),b=>b.dataset.k)
+ let L=selected('letters'),V=selected('vowels')
+ function ok(chars,sel){return !sel.length||(strict?chars.every(c=>sel.includes(c)):chars.some(c=>sel.includes(c)))}
+ pool=bank.filter(([w,e,p,h,long,cat,heb])=>heb===(m===3)&&(m===3||!topic.selectedIndex||cat===topic.value)&&(m!==1||!long)&&(m!==2||long)&&ok(w.match(/[א-ת]/g)||[],L)&&ok(w.match(/וֹ|וּ|[ְִֵֶַָֻ]/g)||[],V))
+ let total=+$('count').value*($('second').hidden?1:2)
+ $('available').textContent=pool.length?pool.length+' matching word'+(pool.length===1?'':'s')+' · '+total+' turns'+(pool.length<total?' · Includes repeats':''):'No matches. Try clearing a filter.'
+ $('launch').disabled=!pool.length
+ $('list').textContent=pool.map(w=>w[0]).join('  ·  ')
+}
+$('intro').onchange=filter
+$('clear').onclick=()=>{document.querySelectorAll('[aria-pressed]').forEach(b=>b.setAttribute('aria-pressed','false'));$('covered').checked=false;$('topic').selectedIndex=$('mode').selectedIndex=0;filter()}
+$('intro').onsubmit=e=>{e.preventDefault();filter();if(!pool.length)return;names=[$('nameBox').value.trim()||'Explorer 1'];if(!$('second').hidden)names.push($('second').value.trim()||'Explorer 2');document.body.classList.remove('welcome');start()}
+$('pilot').onclick=()=>{stopVoice();$('report').hidden=true;$('game').hidden=false;$('label').textContent=$('steps').textContent='';document.body.classList.add('welcome');filter()}
+function start(review){
+ stopVoice();$('report').hidden=true;$('game').hidden=false
+ n=stars=0;points=names.map(()=>0);helps=names.map(()=>0);miss=[];deck=[]
+ let target=review?Math.ceil(review.length/names.length)*names.length:+$('count').value*names.length
+ while(deck.length<target){
+ let fresh=review||pool.filter(w=>!used.includes(w))
+ if(!fresh.length){used=used.filter(w=>!pool.includes(w));continue}
+ let part=mix(fresh).slice(0,target-deck.length)
+ deck.push(...part);if(!review)used.push(...part)
+ }
+ turn()
+}
+function turn(){
+ player=names[n%names.length];wrong=heard=false;blind=$('first').checked
+ const w=deck[n],seen=new Set([w[2]])
+ choices=[w]
+ for(const a of [...mix(pool),...mix(bank.filter(b=>b[6]===w[6]))]){
+ if(seen.has(a[2])||a[1]===w[1])continue
+ seen.add(a[2]);choices.push(a);if(choices.length===3)break
+ }
+ choices=mix(choices);draw()
+}
+function progress(){
+ $('score').textContent=$('stylePlay').selectedIndex===2?'★ '+points.join('  vs  '):'★ '+stars+' / '+deck.length
+ $('steps').innerHTML=deck.map((_,j)=>'<i style="background:'+(j<stars?'#ffda68':j===n?'#99ffda':'')+'"></i>').join('')
+}
+function finish(){
+ stopVoice();$('game').hidden=true;$('report').hidden=false;$('report').replaceChildren()
+ function el(tag,str,fn){let a=document.createElement(tag);a.textContent=str;if(fn)a.onclick=fn;$('report').append(a)}
+ el('h2',stars+' stars collected!')
+ names.forEach((name,j)=>el('p',name+' · '+points[j]+'/'+(deck.length/names.length)+' correct on first try · '+helps[j]+' with audio'))
+ let review=[...new Set(miss)]
+ if(review.length){el('article',review.map(w=>w[0]).join(' · '));el('button','Practice missed words',()=>start(review))}
+ el('button','New mission',()=>start());el('button','Teacher setup',()=>$('pilot').click())
+}
+filter()
+function draw(){stopVoice();$("listen").hidden=true;$("hint").textContent="🔊 Sound it out";won=false;progress();$('label').textContent='MISSION '+(n+1)+' / '+deck.length+' · '+player+"’s turn";$('answers').replaceChildren();$('go').hidden=true;$('hint').hidden=$('hide').hidden=false;let w=deck[n];$('word').textContent=w[0];$('msg').textContent=blind?'Read it aloud, then reveal the choices.':(w[6]?'What does this Hebrew word mean?':'Sound it out. Which English word do you hear?')
+$('hide').textContent=blind?'Show pictures':'Hide pictures'
+if(blind)return
+for(let x of choices){let b=document.createElement('button');b.innerHTML='<em>'+x[2]+'</em>'+x[1];$('answers').append(b);b.onclick=()=>{if(won)return;stopVoice();if(x!==w){wrong=true;tone(210);b.disabled=true;$('msg').textContent='Try again. Start on the right and read slowly.';return}
+if(wrong)miss.push(w);else points[n%names.length]++;if(heard)helps[n%names.length]++;won=true;$("listen").hidden=true;stars++;progress();tone(660);setTimeout(()=>tone(990),130);b.className='win';for(let a of $('answers').children)a.disabled=true;$('msg').textContent=n===deck.length-1?'Mission complete, '+player+'! All words solved.':'You got it, '+player+'! +1 star';$('hide').hidden=$('hint').hidden=true;$('go').hidden=false;$('go').textContent=n===deck.length-1?'See results →':'Next word →'}}
+}
+$('go').onclick=()=>{if(++n===deck.length)finish();else turn()}
+$('hide').onclick=()=>{blind=!blind;draw()}
+$('hint').onclick=()=>{stopVoice();$('listen').hidden=!$('listen').hidden;$('hint').textContent=$('listen').hidden?'🔊 Sound it out':'Close sounds';if(!$('listen').hidden){listen('a',$('sounds'));$('listen').scrollIntoView({block:'nearest'})}}
+$('sound').onclick=()=>{stopVoice();$('sound').textContent=(muted=!muted)?'🔇':'🔊';tone(580)}
+</script><script src="../../games/hebglish/scene.js"></script><!--The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+--></html>
